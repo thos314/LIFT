@@ -17,7 +17,7 @@ def test_shell_syntax(script):
 def command(script, case, tmp_path):
     env = dict(os.environ)
     for key in ('RUN_ROOT', 'MATRIX_LR', 'ADAM_LR', 'TRAIN_ITERS', 'WARMUP_ITERS',
-                'SMOKE', 'GLOBAL_BATCH_SIZE', 'MICRO_BATCH_SIZE', 'SEQ_LENGTH', 'EP_SIZE'):
+                'GLOBAL_BATCH_SIZE', 'MICRO_BATCH_SIZE', 'SEQ_LENGTH', 'EP_SIZE'):
         env.pop(key, None)
     env.update(DRY_RUN='1', LOCAL_C4_ROOT='/path/to/c4', T5_TOKENIZER='/path/to/t5',
                TOKENIZER_MODEL='/path/to/qwen3', OUTPUT_ROOT=str(tmp_path),
@@ -44,12 +44,6 @@ def test_paired_training_commands(name, tmp_path):
             assert path.is_file(), arg
     assert '--bf16' in intervention
     assert intervention[intervention.index('--weight-decay') + 1] == '0.1'
-
-
-def test_smoke_needs_no_data(tmp_path):
-    args = command(ROOT / 'examples/smoke.sh', 'lift', tmp_path)
-    assert '--mock-data' in args
-    assert args[args.index('--train-iters') + 1] == '5'
 
 
 def test_python_override_also_selects_build_interpreter():

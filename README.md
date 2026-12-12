@@ -47,13 +47,7 @@ Install the two frameworks following their own installation guides. Their
 source code is not included here; `scripts/install.sh` installs only LIFT and
 the Python dependencies used by the examples.
 
-## Try It
-
-Run a five-step example with synthetic data on one GPU:
-
-```bash
-CUDA_VISIBLE_DEVICES=0 bash examples/smoke.sh
-```
+## Train
 
 For LLaMA-130M pretraining, prepare local English C4 gzip shards and a local
 `t5-base` tokenizer, then launch on two GPUs:

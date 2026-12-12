@@ -24,9 +24,6 @@ SPEC_ARGS=()
 if [[ "${FLASH_ATTENTION:-0}" == 1 ]]; then
   SPEC_ARGS=(--spec training.flash_attention qwen3_flash_spec)
 fi
-if [[ "${SMOKE:-0}" == 1 ]]; then
-  SAVE_ARGS=()
-fi
 torchrun --standalone --nproc_per_node="${NPROC_PER_NODE:-4}" "$ROOT/qwen3.py" \
   --num-layers 28 --hidden-size 1024 --ffn-hidden-size 3072 \
   --num-attention-heads 16 --group-query-attention --num-query-groups 8 \

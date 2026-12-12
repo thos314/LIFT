@@ -21,9 +21,6 @@ MUON_ARGS=(--muon-momentum 0.95 --muon-nesterov
 mkdir -p "$RUN_ROOT"
 cd "$PROJECT_ROOT/training"
 SAVE_ARGS=(--save "$RUN_ROOT/checkpoints" --save-interval 60000 --ckpt-format torch)
-if [[ "${SMOKE:-0}" == 1 ]]; then
-  SAVE_ARGS=()
-fi
 torchrun --standalone --nproc_per_node=4 "$PROJECT_ROOT/training/llama350.py" \
   --num-layers 24 --hidden-size 1024 --num-attention-heads 16 --ffn-hidden-size 2736 \
   --normalization RMSNorm --norm-epsilon 1e-6 --swiglu --disable-bias-linear \

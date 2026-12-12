@@ -100,10 +100,8 @@ def main():
 
     def factory(*args, **kwargs):
         config = get_args()
-        smoke = os.environ.get('SMOKE', '0') == '1'
-        required = dict(num_layers=2 if smoke else 24, hidden_size=64 if smoke else 1536,
-                        ffn_hidden_size=128 if smoke else 3840,
-                        num_attention_heads=4 if smoke else 12, num_query_groups=2 if smoke else 4, num_experts=8,
+        required = dict(num_layers=24, hidden_size=1536, ffn_hidden_size=3840,
+                        num_attention_heads=12, num_query_groups=4, num_experts=8,
                         moe_router_topk=2, moe_grouped_gemm=False,
                         expert_model_parallel_size=int(os.environ.get('EP_SIZE', '4')), tensor_model_parallel_size=1,
                         pipeline_model_parallel_size=1, seq_length=int(os.environ.get('SEQ_LENGTH', '1024')),

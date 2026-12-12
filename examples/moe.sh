@@ -22,9 +22,6 @@ export RUN_ROOT="${RUN_ROOT:-$OUTPUT_ROOT/moe1b_${CASE}}"
 mkdir -p "$RUN_ROOT"
 exec > >(tee -a "$RUN_ROOT/train.log") 2>&1
 SHAPE=(--num-layers 24 --hidden-size 1536 --ffn-hidden-size 3840 --num-attention-heads 12 --num-query-groups 4 --kv-channels 128)
-if [[ "${SMOKE:-0}" == 1 ]]; then
-  SHAPE=(--num-layers 2 --hidden-size 64 --ffn-hidden-size 128 --num-attention-heads 4 --num-query-groups 2 --kv-channels 16)
-fi
 OPTIONAL=()
 SAVE_ARGS=()
 if [[ -f "$RUN_ROOT/checkpoints/latest_checkpointed_iteration.txt" ]]; then

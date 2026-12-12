@@ -9,7 +9,6 @@ Run `bash scripts/install.sh` for LIFT and the example dependencies.
 
 | Script | GPUs | Model | Data / tokenizer |
 |---|---:|---|---|
-| `smoke.sh` | 1 | Tiny decoder, five steps | Synthetic / no download |
 | `llama_130m.sh` | 2 | LLaMA-style 130M | Local C4 / T5 |
 | `llama_350m.sh` | 4 | LLaMA-style 350M | Local C4 / T5 |
 | `llama_1_3b.sh` | 4 | LLaMA-style 1.3B | Local C4 / T5 |
@@ -39,5 +38,5 @@ directories for independent runs.
 Inspect a launch command without allocating a GPU:
 
 ```bash
-DRY_RUN=1 bash examples/smoke.sh
+DRY_RUN=1 bash examples/llama_130m.sh
 ```
