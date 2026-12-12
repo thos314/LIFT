@@ -16,3 +16,6 @@ tensorboard/
 *.json.gz
 *.bin
 *.arrow
+build/
+dist/
+*.egg-info/

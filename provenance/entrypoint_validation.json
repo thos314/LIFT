@@ -1,7 +1,0 @@
-{
-  "training/train_llama130_baseline.py": "import and CLI help passed; no GPU training",
-  "training/llama350/train_llama130_baseline.py": "import and CLI help passed; no GPU training",
-  "training/llama13b_baseline_1027/train.py": "import and CLI help passed; no GPU training",
-  "training/qwen3_06b_baseline_6b_1013/train_llama130_baseline.py": "import and CLI help passed; no GPU training",
-  "training/moe1b/code/train.py": "import and CLI help passed; no GPU training"
-}

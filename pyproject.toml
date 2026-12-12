@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lift-pretraining"
+version = "0.1.0"
+description = "Shaping gradient feedback through parameter interventions for language model pretraining"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["torch>=2.8"]
+authors = [{name = "Hanzhen Zhao"}, {name = "Anji Liu"}, {name = "Pan Zhou"}, {name = "Shuicheng Yan"}]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/thos314/LIFT"
+
+[tool.setuptools.packages.find]
+include = ["lift*", "training*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = ["vendor", ".git"]
