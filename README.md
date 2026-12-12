@@ -18,16 +18,35 @@ not SVD, and leaves the base optimizer and training loop intact.
 
 ## Install
 
-Linux, Python 3.12 and a BF16-capable NVIDIA GPU are required for training.
-The examples use Megatron, Muon, PyTorch 2.8 and CUDA 12.8.
+LIFT can be used directly in Megatron by attaching it to an existing optimizer
+(see [Use in Your Training](#use-in-your-training)). Install the LIFT interface
+in your PyTorch environment:
 
 ```bash
 git clone https://github.com/thos314/LIFT.git
 cd LIFT
-python3.12 -m venv .venv
-source .venv/bin/activate
+pip install -e .
+```
+
+The example `.sh` scripts additionally require:
+
+- [Megatron-LM](https://github.com/NVIDIA/Megatron-LM), installed from a source
+  checkout that includes `pretrain_gpt.py`.
+- [Emerging-Optimizers](https://github.com/NVIDIA-NeMo/Emerging-Optimizers),
+  installed in the same environment, for the Muon base optimizer.
+- Linux, Python 3.12, PyTorch 2.8 with CUDA 12.8, a C++ compiler and BF16-capable
+  NVIDIA GPUs. The examples target Megatron Core 0.19.2 and Emerging-Optimizers 0.4.0.
+
+Set the path to your Megatron checkout and install the example dependencies:
+
+```bash
+export MEGATRON_ROOT=/path/to/Megatron-LM
 bash scripts/install.sh
 ```
+
+Install the two frameworks following their own installation guides. Their
+source code is not included here; `scripts/install.sh` installs only LIFT and
+the Python dependencies used by the examples.
 
 ## Try It
 

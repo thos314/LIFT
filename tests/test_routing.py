@@ -6,7 +6,9 @@ from pathlib import Path
 import pytest
 
 pytest.importorskip("megatron.core.optimizer.optimizer_config")
-os.environ.setdefault("MEGATRON_ROOT", str(Path(__file__).resolve().parents[1] / 'vendor/Megatron-LM'))
+import megatron.core
+
+os.environ.setdefault("MEGATRON_ROOT", str(Path(megatron.core.__file__).resolve().parents[2]))
 
 from megatron.core.optimizer.optimizer_config import ParamKey
 from training.moe.train import ROUTER_KEY, configure_overrides

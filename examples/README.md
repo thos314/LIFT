@@ -3,6 +3,10 @@
 Run scripts from the repository root. They enable LIFT by default; pass
 `baseline` for the same training configuration without the intervention.
 
+Install Megatron-LM and Emerging-Optimizers in your Python environment, then
+set `MEGATRON_ROOT` to the Megatron source checkout containing `pretrain_gpt.py`.
+Run `bash scripts/install.sh` for LIFT and the example dependencies.
+
 | Script | GPUs | Model | Data / tokenizer |
 |---|---:|---|---|
 | `smoke.sh` | 1 | Tiny decoder, five steps | Synthetic / no download |

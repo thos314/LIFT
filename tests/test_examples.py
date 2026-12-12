@@ -20,7 +20,8 @@ def command(script, case, tmp_path):
                 'SMOKE', 'GLOBAL_BATCH_SIZE', 'MICRO_BATCH_SIZE', 'SEQ_LENGTH', 'EP_SIZE'):
         env.pop(key, None)
     env.update(DRY_RUN='1', LOCAL_C4_ROOT='/path/to/c4', T5_TOKENIZER='/path/to/t5',
-               TOKENIZER_MODEL='/path/to/qwen3', OUTPUT_ROOT=str(tmp_path))
+               TOKENIZER_MODEL='/path/to/qwen3', OUTPUT_ROOT=str(tmp_path),
+               MEGATRON_ROOT=str(tmp_path / 'Megatron-LM'))
     result = subprocess.run(['bash', str(script), case], env=env,
                             check=True, capture_output=True, text=True)
     lines = [line for line in result.stdout.splitlines() if '-m torch.distributed.run' in line]
@@ -55,6 +56,6 @@ def test_python_override_also_selects_build_interpreter():
     result = subprocess.run(['bash', '-c',
         'source "$1"; python3 -c "import sys; print(sys.executable)"',
         'bash', str(ROOT / 'scripts/env.sh')],
-        env=dict(os.environ, PYTHON_BIN=sys.executable),
+        env=dict(os.environ, PYTHON_BIN=sys.executable, DRY_RUN='1', MEGATRON_ROOT='/path/to/Megatron-LM'),
         capture_output=True, text=True, check=True)
     assert Path(result.stdout.strip()).resolve() == Path(sys.executable).resolve()

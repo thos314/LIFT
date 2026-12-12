@@ -4,7 +4,7 @@ import runpy
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("MEGATRON_ROOT", Path(__file__).resolve().parents[1] / "vendor/Megatron-LM"))
+ROOT = Path(os.environ["MEGATRON_ROOT"])
 sys.path.insert(0, str(ROOT))
 
 from megatron.training import get_args

@@ -1,4 +1,4 @@
-# Torch is installed separately with the CUDA 12.8 index by scripts/install.sh.
+# Example-training dependencies; use an existing PyTorch/Megatron environment.
 numpy==1.26.4
 transformers==4.57.6
 accelerate==1.15.0
