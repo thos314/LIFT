@@ -1,0 +1,24 @@
+# Torch is installed separately with the CUDA 12.8 index by scripts/install.sh.
+numpy==1.26.4
+transformers==4.57.6
+accelerate==1.15.0
+einops==0.8.2
+omegaconf==2.3.1
+sentencepiece==0.2.2
+tokenizers==0.22.2
+tiktoken==0.14.0
+tensorboard==2.21.0
+tensorstore==0.1.85
+multi-storage-client==1.1.0
+gigatoken==0.10.0
+PyYAML==6.0.3
+packaging==26.3
+pybind11==3.1.0
+ninja==1.13.2
+psutil==7.2.2
+tqdm==4.70.1
+wandb==0.30.0
+absl-py==2.5.0
+Flask-RESTful==0.3.10
+pytest==9.1.1
+parameterized==0.9.0

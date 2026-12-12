@@ -1,0 +1,32 @@
+--- original/llama13b.sh
++++ scripts/run_llama13b.sh
+@@ -1,15 +1,24 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-source "${MEGATRON_ENV_SCRIPT:-/home/zhaohanzhen/megatron_deployment/env.sh}"
+-export DEPLOY_ROOT="${DEPLOY_ROOT:-/home/zhaohanzhen/megatron_deployment}"
++RELEASE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
++CASE="${1:?Usage: bash scripts/run_llama13b.sh baseline|pullback}"
++case "$CASE" in
++  baseline) export ENABLE_PULLBACK=0 ;;
++  pullback) export ENABLE_PULLBACK=1 ;;
++  *) printf "Expected baseline or pullback\n" >&2; exit 2 ;;
++esac
++export TRAIN_ITERS="${TRAIN_ITERS:-60000}" WARMUP_ITERS="${WARMUP_ITERS:-6000}"
++export SEQ_LENGTH="${SEQ_LENGTH:-1024}" GLOBAL_BATCH_SIZE="${GLOBAL_BATCH_SIZE:-128}"
++source "$RELEASE_ROOT/scripts/env.sh"
++export DEPLOY_ROOT="$RELEASE_ROOT/training"
+ export PYTHONPATH="$DEPLOY_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+ export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1,2,3}"
+ export ENABLE_PULLBACK="${ENABLE_PULLBACK:-0}"
+-export LOCAL_C4_ROOT="${LOCAL_C4_ROOT:-/data/zhaohanzhen/data/c4/en}"
+-export T5_TOKENIZER="${T5_TOKENIZER:-/home/zhaohanzhen/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1}"
++: "${LOCAL_C4_ROOT:?Set the C4 shard directory}"
++: "${T5_TOKENIZER:?Set the local T5 tokenizer directory}"
+ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+ export PYTORCH_ALLOC_CONF=expandable_segments:True
+-export RUN_ROOT="${RUN_ROOT:-/data/zhaohanzhen/pa_adam_runs/megatron_llama13b_muon_lr005_adam0008_fp32_100k_0123_1027}"
++export RUN_ROOT="${RUN_ROOT:-$OUTPUT_ROOT/llama13b_${CASE}}"
+ mkdir -p "$RUN_ROOT"
+ exec > >(tee -a "$RUN_ROOT/train.log") 2>&1
+ cd "$DEPLOY_ROOT"

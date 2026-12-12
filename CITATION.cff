@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use LIFT, please cite the accompanying manuscript."
+title: "LIFT: Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining"
+type: software
+authors:
+  - family-names: Zhao
+    given-names: Hanzhen
+  - family-names: Liu
+    given-names: Anji
+  - family-names: Zhou
+    given-names: Pan
+  - family-names: Yan
+    given-names: Shuicheng
+repository-code: "https://github.com/thos314/LIFT"
+preferred-citation:
+  type: unpublished
+  title: "Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining"
+  authors:
+    - family-names: Zhao
+      given-names: Hanzhen
+    - family-names: Liu
+      given-names: Anji
+    - family-names: Zhou
+      given-names: Pan
+    - family-names: Yan
+      given-names: Shuicheng

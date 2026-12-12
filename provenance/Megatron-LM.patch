@@ -1,0 +1,13 @@
+diff --git a/megatron/core/transformer/transformer_config.py b/megatron/core/transformer/transformer_config.py
+index 4f9de54..1af8dd3 100644
+--- a/megatron/core/transformer/transformer_config.py
++++ b/megatron/core/transformer/transformer_config.py
+@@ -1275,7 +1275,7 @@ class TransformerConfig(ModelParallelConfig):
+     """Scale factor for paged stash CUDA buffer allocation.
+ 
+     Sign selects sizing: positive = avg-based, negative = actual-max. Magnitude is headroom
+-    (e.g. 1.10 = 10%)."""
++    (e.g. 1.10 = 10%%)."""
+ 
+     moe_paged_stash_buffer_size_factor_cpu: float = 0.0
+     """Scale factor for paged stash host buffer. 0 disables host buffer.
