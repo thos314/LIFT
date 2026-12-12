@@ -2,7 +2,6 @@
 
 **Shaping Gradient Feedback through Parameter Interventions for Language Model Pretraining**
 
-Hanzhen Zhao · Anji Liu · Pan Zhou · Shuicheng Yan
 
 ## Idea
 
